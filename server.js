@@ -7,16 +7,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
-app.use(cors({
-  origin: '*',
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'Origin']
-}));
+app.use(cors());
 app.use(express.json());
-
-// Handle OPTIONS preflight requests
-app.options('*', cors());
-
 
 // NVIDIA NIM API configuration
 const NIM_API_BASE = process.env.NIM_API_BASE || 'https://integrate.api.nvidia.com/v1';
@@ -37,7 +29,12 @@ const MODEL_MAPPING = {
   'claude-3-opus': 'openai/gpt-oss-120b',
   'claude-3-sonnet': 'openai/gpt-oss-20b',
   'gemini-pro': 'qwen/qwen3-next-80b-a3b-thinking',
-  'glm-5.1': 'z-ai/glm-5.1'
+  'glm-5.1': 'z-ai/glm-5.1',
+  'glm-5.2': 'z-ai/glm-5.2', // <--- Ваша новая флагманская модель
+  
+  // Другие актуальные модели
+  'deepseek-r1': 'deepseek-ai/deepseek-r1',
+  'llama-3.3-70b': 'meta/llama-3.3-70b-instruct'
 };
 
 // Health check endpoint
